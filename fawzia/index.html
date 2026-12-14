@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل تنفيذ أهدافي 2027 - فوزية</title>
+<meta name="claude:search" content="صفحة تفاعلية لمتابعة تنفيذ الأهداف الوظيفية خلال عام 2027. تكتب الموظفة أهدافها وأوزانها وخطواتها، ثم تؤشر على الخطوات فتتحرك نسبة الإنجاز، وتعرض مهام كل شهر وبطاقات إنجاز تحفظ صوراً. تصميم فاتح بألوان الأخضر المزرق وخط عربي واضح، تشبه قائمة مهام أو متتبع أهداف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f9f8,#0f1b1a);--card:light-dark(#fff,#162624);--ink:light-dark(#1e2b2a,#e6f1ef);--mut:light-dark(#566866,#a5b8b5);--line:light-dark(#d5e6e3,#2a3f3c);--ac:light-dark(#1f6f6b,#5cc2b9);--acbg:light-dark(#dcefec,#1d3a37)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Cairo',system-ui,sans-serif;overflow-x:clip}
+main{max-width:880px;margin:0 auto;padding:0 16px 48px}
+h1,h2,h3{margin:0;line-height:1.2}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--ac);color:#fff;padding:28px 16px 84px}
+.top div{max-width:880px;margin:0 auto}
+.top h1{font-size:34px;font-weight:800}
+.top p{margin:6px 0 0;opacity:.92;font-size:16px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:-64px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--acbg) 0)}
+.ring span{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--ac)}
+.hero h2{font-size:22px}
+.hero p{margin:4px 0 0;color:var(--mut)}
+.bars{display:grid;gap:6px;margin-top:12px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.bar i{height:10px;border-radius:9px;background:var(--acbg);overflow:hidden}
+.bar b{display:block;height:100%;border-radius:9px;transition:width .3s}
+@media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.bars{width:100%}}
+</style>
+<header class="top"><div>
+<h1>دليل تنفيذ أهدافي 2027</h1>
+<p><span id="who"></span>أهدافي بصيغة ميثاق الأداء · أشّري على كل خطوة تنجزينها</p>
+</div></header>
+<main>
+<section class="hero">
+<div class="ring" id="ring" style="--p:0"><span id="pct">0%</span></div>
+<div>
+<h2>نسبة الإنجاز الموزونة</h2>
+<p id="sum">محسوبة من الخطوات المنجزة ووزن كل هدف</p>
+<div class="bars" id="bars"></div>
+</div>
+</section>
+
+<style>
+.cards{margin-top:22px}
+.cards h2{font-size:20px}
+.cards p{margin:2px 0 10px;color:var(--mut);font-size:14px}
+#tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{border-radius:16px;padding:14px;display:grid;gap:6px;text-align:center;border:2px dashed var(--line);background:var(--card)}
+.tile b{font-size:18px}
+.tile small{color:var(--mut);font-size:13px}
+.tile.ok{border-style:solid}
+.tile button{border:0;color:#fff;border-radius:10px;padding:6px 10px;min-height:44px;cursor:pointer;font-weight:700}
+</style>
+<section class="cards">
+<h2>بطاقات الإنجاز</h2>
+<p>كل هدف له بطاقة تنفتح لما تخلصين جميع خطواته، وتقدرين تحفظينها صورة.</p>
+<div id="tiles"></div>
+</section>
+
+<style>
+.month{margin-top:22px;background:var(--acbg);border-radius:18px;padding:18px}
+.month h2{font-size:20px;color:var(--ac)}
+.month .row{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px}
+.month .row button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.month .row button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+#mlist{display:grid;gap:8px;margin-top:10px}
+</style>
+<section class="month">
+<h2>مهام الشهر</h2>
+<div class="row scroll" id="months" role="group" aria-label="اختيار الشهر"></div>
+<div id="mlist"></div>
+</section>
+
+<style>
+.goals{display:grid;gap:16px;margin-top:22px}
+.goal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.gh{display:flex;gap:14px;align-items:flex-start}
+.num{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:800}
+.gh h3{font-size:18px;font-weight:700;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tags span{font-size:13px;border-radius:8px;padding:2px 10px;font-weight:700}
+.prog{height:8px;border-radius:9px;background:var(--acbg);margin:14px 0 6px;overflow:hidden}
+.prog b{display:block;height:100%;transition:width .3s}
+.steps{display:grid;gap:8px;margin-top:10px}
+.step{display:flex;gap:12px;align-items:center;width:100%;text-align:start;border:1px solid var(--line);background:transparent;border-radius:12px;padding:10px 12px;min-height:48px;cursor:pointer}
+.step:focus-visible,.month button:focus-visible,.reset:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.box{flex:0 0 26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:#fff;font-size:16px}
+.step[aria-pressed=true] .box{background:var(--ac);border-color:var(--ac)}
+.step[aria-pressed=true] .t{text-decoration:line-through;color:var(--mut)}
+.step .m{margin-inline-start:auto;font-size:13px;color:var(--mut);white-space:nowrap}
+.note{font-size:14px;color:var(--mut);margin-top:8px}
+[hidden]{display:none!important}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:26px;flex-wrap:wrap}
+.tools h2{font-size:22px}
+.tools button{border:0;background:var(--ac);color:#fff;border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:700}
+.whob{margin-top:12px;display:grid;gap:10px;background:var(--acbg);border-radius:14px;padding:14px}
+.ed label,.whob label{display:grid;gap:4px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.ed textarea,.ed input,.ed select,.whob input{font:16px 'Cairo',sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.f3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 44px;gap:6px}
+.ghost{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer}
+.x{border:1px solid var(--line);background:var(--card);border-radius:10px;font-size:20px;cursor:pointer;color:var(--mut)}
+.add{width:100%}
+.win{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--acbg);border-radius:12px;padding:10px 12px}
+.win strong{color:var(--ac)}
+.win button,.dlg button{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg div{background:var(--card);border-radius:18px;padding:16px;max-width:460px;width:100%;display:grid;gap:10px;text-align:center}
+.dlg img{width:100%;border-radius:12px}
+.dlg .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.dlg .ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.reset{margin-top:22px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 18px;min-height:44px;cursor:pointer;color:var(--mut)}
+</style>
+<div class="tools"><h2>أهدافي</h2><button type="button" id="edit">تعديل أهدافي</button></div>
+<div id="whoBox" hidden class="whob"><label>اسمك (يظهر في الصفحة وعلى بطاقات الإنجاز)<input id="whoIn" placeholder="اكتبي اسمك"></label><button type="button" class="ghost" id="def">استرجاع أهدافي الأصلية</button></div>
+<section class="goals" id="goals"></section>
+<p class="note">تنحفظ علاماتك تلقائياً على هذا الجهاز. المهام المستمرة طول العام: توثيق محاضر الاجتماعات خلال 3 أيام عمل، وقيد المعاملات وتوجيهها خلال يوم عمل.</p>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-label="بطاقة الإنجاز"><div>
+<img id="cardImg" alt="بطاقة إنجاز الهدف">
+<p class="note" style="margin:0">لحفظها من الجوال: اضغطي مطولاً على الصورة واختاري حفظ الصورة.</p>
+<div class="row2"><button type="button" id="dl">تنزيل البطاقة</button><button type="button" class="ghost" id="close">إغلاق</button></div>
+</div></div>
+<button class="reset" id="reset" type="button">مسح كل العلامات</button>
+<div id="ask" hidden style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span>متأكدة؟</span><button class="reset" id="yes" type="button" style="margin:0">نعم امسحي</button><button class="reset" id="no" type="button" style="margin:0">إلغاء</button></div>
+</main>
+
+<script>
+{
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const PAL=[['#dcefec','#1a5f5b'],['#fbebd3','#7a4800'],['#dde8f7','#234e8a'],['#ece3f6','#5b3a8a'],['#fde2e4','#9b2335'],['#e3f0d9','#3f6b1f']];
+const COMPS=['حس المسؤولية','المبادرة','العمل الجماعي','جدارة التغيير','عام'];
+const DEF=[
+{t:'إعداد (1) سجل للاجتماعات ومحاضر اللجنة الإدارية وتوثيقه إلكترونياً خلال العام المالي 2027م',c:'حس المسؤولية',w:25,o:'1 سجل',s:[[0,'تجهيز سجل الاجتماعات ومحاضر اللجنة الإدارية الإلكتروني'],[5,'أرشفة السجل لنهاية العام الدراسي'],[7,'تهيئة السجل للعام الدراسي الجديد'],[11,'رفع السجل كاملاً شاهداً للهدف']]},
+{t:'إعداد (1) سجل إلكتروني للمعاملات الواردة والصادرة خلال العام المالي 2027م',c:'حس المسؤولية',w:20,o:'1 سجل',s:[[0,'تجهيز سجل الوارد والصادر الإلكتروني'],[5,'أرشفة المعاملات لنهاية العام الدراسي'],[7,'تهيئة السجل للعام الدراسي الجديد'],[11,'رفع السجل كاملاً شاهداً للهدف']]},
+{t:'تحويل (3) سجلات ورقية إلى سجلات إلكترونية (انتظار الحصص، الإشراف والمناوبة، النشرات والتبليغات) خلال العام المالي 2027م',c:'المبادرة',w:20,o:'3 سجلات',s:[[1,'تصميم سجل انتظار الحصص الإلكتروني وتفعيله'],[2,'تصميم سجل الإشراف والمناوبة الإلكتروني وتفعيله'],[3,'تصميم سجل النشرات والتبليغات الإلكتروني وتفعيله'],[8,'التأكد من استخدام السجلات الثلاثة مع بداية العام']]},
+{t:'إعداد (2) جدول للإشراف والمناوبة وتوزيع فترات البرنامج اليومي خلال العام المالي 2027م',c:'العمل الجماعي',w:20,o:'2 جدول',s:[[0,'إعداد جدول الفصل الدراسي القادم واعتماده وتعميمه'],[7,'إعداد جدول الفصل الدراسي الأول واعتماده وتعميمه']]},
+{t:'إعداد (2) تقرير لمراجعة سجل التقويم الذاتي وتحسين إجراءات العمل الإداري خلال العام المالي 2027م',c:'جدارة التغيير',w:15,o:'2 تقرير',s:[[3,'مراجعة سجل التقويم الذاتي واقتراح التحسين الأول'],[4,'إعداد التقرير (1) واعتماده وتطبيق التحسين'],[9,'مراجعة سجل التقويم الذاتي واقتراح التحسين الثاني'],[10,'إعداد التقرير (2) واعتماده وتطبيق التحسين']]},
+{t:'مهام عامة للمتابعة والشواهد',c:'عام',w:0,o:'',s:[[0,'إنشاء مجلد شواهد لكل هدف في Drive'],[2,'رفع الشواهد للمتابعة (1) مع المديرة'],[5,'رفع الشواهد للمتابعة (2) مع المديرة'],[10,'رفع الشواهد للمتابعة (3) مع المديرة'],[11,'استكمال الشواهد قبل التقييم']]}];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fromDef=()=>DEF.map((x,g)=>({t:x.t,c:x.c,w:x.w,o:x.o,gen:g===DEF.length-1,s:x.s.map((s,i)=>({id:g+'-'+i,m:s[0],t:s[1]}))}));
+const CLIENT='fawzia',DEFWHO='فوزية الجريد';
+const KD='goals2027-data-'+CLIENT,K='goals2027-done-'+CLIENT,KW='goals2027-who-'+CLIENT;
+let G,done={},who='',edit=false;
+try{G=JSON.parse(localStorage.getItem(KD))}catch(e){}
+if(!Array.isArray(G))G=fromDef();
+try{done=JSON.parse(localStorage.getItem(K))||{}}catch(e){done={}}
+who=DEFWHO;try{const w=localStorage.getItem(KW);if(w!==null)who=w}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(done));localStorage.setItem(KD,JSON.stringify(G));localStorage.setItem(KW,who)}catch(e){}};
+const real=()=>G.map((x,g)=>g).filter(g=>!G[g].gen);
+const col=g=>G[g].gen?['#e8ecec','#3e504e']:PAL[real().indexOf(g)%PAL.length];
+const lab=g=>G[g].gen?'عام':'الهدف '+(real().indexOf(g)+1);
+const num=g=>G[g].gen?'•':real().indexOf(g)+1;
+const gp=g=>{const s=G[g].s;return s.length?s.filter(x=>done[x.id]).length/s.length:0};
+const ts=g=>Math.max(0,...G[g].s.map(x=>typeof done[x.id]==='number'?done[x.id]:0));
+const fd=g=>{const t=ts(g);return t?'بتاريخ '+new Date(t).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric'}):''};
+const nid=()=>Math.random().toString(36).slice(2,9);
+let sel=new Date().getFullYear()===2027?new Date().getMonth():0;
+const stepBtn=(g,x,showGoal)=>{const on=!!done[x.id];return `<button class="step" type="button" data-k="${esc(x.id)}" aria-pressed="${on}"><span class="box" aria-hidden="true">${on?'✓':''}</span><span class="t">${esc(x.t)}</span><span class="m">${showGoal?lab(g):M[x.m]}</span></button>`};
+const opt=(arr,v)=>arr.map((o,i)=>`<option value="${typeof v==='number'?i:esc(o)}"${(typeof v==='number'?i===v:o===v)?' selected':''}>${esc(o)}</option>`).join('');
+function goalView(x,g){const [bg,fg]=col(g);const tag=t=>`<span style="background:${bg};color:${fg}">${esc(t)}</span>`;
+  return `<article class="goal"><div class="gh"><div class="num" style="background:${bg};color:${fg}">${num(g)}</div><div><h3>${esc(x.t)}</h3><div class="tags">${tag(x.c)}${x.gen?'':tag('الوزن النسبي '+x.w+'%')+(x.o?tag('الناتج '+x.o):'')}</div></div></div><div class="prog"><b style="width:${gp(g)*100}%;background:${fg}"></b></div><div class="steps">${x.s.map(s=>stepBtn(g,s,false)).join('')}</div>${!x.gen&&x.s.length&&gp(g)===1?`<div class="win"><strong>تم إنجاز ${lab(g)}</strong><span class="note" style="margin:0">${fd(g)}</span><button type="button" data-card="${g}">بطاقة الإنجاز</button></div>`:''}</article>`}
+function goalEdit(x,g){const [bg,fg]=col(g);
+  return `<article class="goal ed" data-g="${g}"><div class="gh"><div class="num" style="background:${bg};color:${fg}">${num(g)}</div><div style="flex:1">
+  <label>نص الهدف<textarea data-f="t" rows="3">${esc(x.t)}</textarea></label>
+  ${x.gen?'':`<div class="f3"><label>الجدارة<select data-f="c">${opt(COMPS,x.c)}</select></label><label>الوزن النسبي %<input data-f="w" type="number" min="0" max="100" step="5" inputmode="numeric" value="${esc(x.w)}"></label><label>الناتج<input data-f="o" value="${esc(x.o)}" placeholder="مثال: 2 تقرير"></label></div>`}
+  </div></div><div class="steps">${x.s.map((s,i)=>`<div class="srow" data-i="${i}"><input data-sf="t" value="${esc(s.t)}" aria-label="الخطوة"><select data-sf="m" aria-label="الشهر">${opt(M,s.m)}</select><button type="button" class="x" data-act="dels" aria-label="حذف الخطوة">×</button></div>`).join('')}</div>
+  <div class="row2" style="justify-content:flex-start;margin-top:10px"><button type="button" class="ghost" data-act="adds">+ إضافة خطوة</button>${x.gen?'':`<button type="button" class="ghost" data-act="delg">حذف الهدف</button>`}</div></article>`}
+function render(){
+  document.getElementById('who').textContent=who?who+' · ':'';
+  let tot=0,wsum=0;G.forEach((x,g)=>{if(!x.gen){tot+=gp(g)*(+x.w||0);wsum+=+x.w||0}});const p=Math.round(wsum?tot*100/Math.max(wsum,100):0);
+  document.getElementById('ring').style.setProperty('--p',p);document.getElementById('pct').textContent=p+'%';
+  const n=G.reduce((a,x)=>a+x.s.filter(s=>done[s.id]).length,0),all=G.reduce((a,x)=>a+x.s.length,0);
+  document.getElementById('sum').textContent=`أنجزتِ ${n} من ${all} خطوة`+(wsum!==100?` · مجموع الأوزان ${wsum}% ويفترض يكون 100%`:'');
+  document.getElementById('bars').innerHTML=real().map(g=>{const [bg,fg]=col(g);return `<div class="bar"><span>${lab(g)}</span><i><b style="width:${gp(g)*100}%;background:${fg}"></b></i><span>${Math.round(gp(g)*100)}%</span></div>`}).join('');
+  document.getElementById('tiles').innerHTML=real().map(g=>{const x=G[g],[bg,fg]=col(g),left=x.s.filter(s=>!done[s.id]).length;return left||!x.s.length?`<div class="tile"><b style="color:${fg}">${lab(g)}</b><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin:auto;color:var(--mut)"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><small>باقي ${left} ${left>2&&left<11?'خطوات':'خطوة'}</small></div>`:`<div class="tile ok" style="border-color:${fg};background:${bg}"><b style="color:${fg}">${lab(g)}</b><small>${fd(g)||'مكتمل'}</small><button type="button" data-card="${g}" style="background:${fg}">عرض البطاقة</button></div>`}).join('');
+  document.getElementById('months').innerHTML=M.map((m,i)=>`<button type="button" data-m="${i}" aria-pressed="${i===sel}">${m}</button>`).join('');
+  const ml=[];G.forEach((x,g)=>x.s.forEach(s=>{if(s.m===sel)ml.push(stepBtn(g,s,true))}));
+  document.getElementById('mlist').innerHTML=ml.length?ml.join(''):'<p class="note">ما فيه مهام مجدولة في هذا الشهر غير المهام المستمرة.</p>';
+  document.getElementById('goals').innerHTML=G.map((x,g)=>edit?goalEdit(x,g):goalView(x,g)).join('')+(edit?`<button type="button" class="ghost add" data-act="addg">+ إضافة هدف</button>`:'');
+  document.getElementById('edit').textContent=edit?'حفظ وإنهاء التعديل':'تعديل أهدافي';
+  document.getElementById('whoBox').hidden=!edit;
+}
+let cardG=0;
+async function card(g){
+  cardG=g;const x=G[g],[bg,fg]=col(g),cv=document.createElement('canvas');cv.width=1080;cv.height=1080;const c=cv.getContext('2d');
+  try{await document.fonts.load('800 60px Cairo');await document.fonts.load('600 40px Cairo')}catch(e){}
+  c.fillStyle='#f4f9f8';c.fillRect(0,0,1080,1080);c.fillStyle=fg;c.fillRect(0,0,1080,250);
+  c.fillStyle='#fff';if(c.roundRect){c.beginPath();c.roundRect(70,190,940,800,40);c.fill()}else c.fillRect(70,190,940,800);
+  c.direction='rtl';c.textAlign='center';
+  c.fillStyle='#fff';c.font='800 64px Cairo, sans-serif';c.fillText('بطاقة إنجاز هدف',540,120);
+  c.fillStyle=bg;c.beginPath();c.arc(540,300,70,0,7);c.fill();
+  c.fillStyle=fg;c.font='800 72px Cairo, sans-serif';c.fillText(String(num(g)),540,328);
+  c.fillStyle='#1e2b2a';c.font='700 42px Cairo, sans-serif';
+  const words=x.t.split(' ');let line='',y=450;const lines=[];
+  for(const w of words){const t=line?line+' '+w:w;if(c.measureText(t).width>820){lines.push(line);line=w}else line=t}lines.push(line);
+  lines.forEach((l,i)=>c.fillText(l,540,y+i*66));y+=lines.length*66+40;
+  c.font='700 36px Cairo, sans-serif';c.fillStyle=fg;
+  c.fillText([x.c,'الوزن النسبي '+x.w+'%',x.o?'الناتج '+x.o:''].filter(Boolean).join('  ·  '),540,y);y+=70;
+  c.fillStyle='#566866';c.font='600 34px Cairo, sans-serif';c.fillText('أُنجزت جميع الخطوات ('+x.s.length+' من '+x.s.length+')',540,y);y+=56;
+  const d=fd(g);if(d)c.fillText(d,540,y);
+  c.fillStyle=fg;c.font='800 44px Cairo, sans-serif';c.fillText('تم الإنجاز ✓',540,920);if(who){c.fillStyle='#566866';c.font='600 32px Cairo, sans-serif';c.fillText(who,540,975)}
+  const u=cv.toDataURL('image/png');const im=document.getElementById('cardImg');im.src=u;im.dataset.u=u;
+  document.getElementById('dlg').hidden=false;document.getElementById('close').focus();
+}
+
+document.getElementById('close').onclick=()=>{document.getElementById('dlg').hidden=true};
+document.getElementById('dl').onclick=()=>{try{const a=document.createElement('a');a.href=document.getElementById('cardImg').dataset.u;a.download='بطاقة-إنجاز-'+(cardG+1)+'.png';document.body.appendChild(a);a.click();a.remove()}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('dlg').hidden=true});
+document.body.addEventListener('click',e=>{
+  const s=e.target.closest('.step');if(s){const k=s.dataset.k;if(done[k])delete done[k];else done[k]=Date.now();save();render();return}
+  const cb=e.target.closest('[data-card]');if(cb){card(+cb.dataset.card);return}
+  const m=e.target.closest('[data-m]');if(m){sel=+m.dataset.m;render();return}
+  const a=e.target.closest('[data-act]');if(!a)return;const art=a.closest('[data-g]'),g=art?+art.dataset.g:-1;
+  if(a.dataset.act==='adds')G[g].s.push({id:nid(),m:0,t:'خطوة جديدة'});
+  if(a.dataset.act==='dels'){const i=+a.closest('[data-i]').dataset.i;delete done[G[g].s[i].id];G[g].s.splice(i,1)}
+  if(a.dataset.act==='delg'){G[g].s.forEach(x=>delete done[x.id]);G.splice(g,1)}
+  if(a.dataset.act==='addg'){const gi=G.findIndex(x=>x.gen);G.splice(gi<0?G.length:gi,0,{t:'اكتبي نص الهدف هنا',c:'حس المسؤولية',w:0,o:'',s:[{id:nid(),m:0,t:'الخطوة الأولى'}]})}
+  save();render();
+});
+document.getElementById('goals').addEventListener('change',e=>{
+  const art=e.target.closest('[data-g]');if(!art)return;const x=G[+art.dataset.g],f=e.target.dataset.f,sf=e.target.dataset.sf;
+  if(f)x[f]=f==='w'?Math.max(0,Math.min(100,+e.target.value||0)):e.target.value;
+  if(sf){const st=x.s[+e.target.closest('[data-i]').dataset.i];st[sf]=sf==='m'?+e.target.value:e.target.value}
+  save();if(f==='w')render();
+});
+document.getElementById('edit').onclick=()=>{edit=!edit;render()};
+document.getElementById('whoIn').value=who;
+document.getElementById('whoIn').addEventListener('input',e=>{who=e.target.value.trim();save();document.getElementById('who').textContent=who?who+' · ':''});
+const ask=document.getElementById('ask');
+document.getElementById('reset').onclick=()=>{ask.hidden=false};
+document.getElementById('no').onclick=()=>{ask.hidden=true};
+document.getElementById('yes').onclick=()=>{done={};save();ask.hidden=true;render()};
+document.getElementById('def').onclick=()=>{G=fromDef();save();render()};
+render();
+}
+</script>
+</body>
+</html>
