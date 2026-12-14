@@ -20,7 +20,9 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{background:var(--ac);color:#fff;padding:28px 16px 84px}
+.top{background:#1f6f6b;color:#fff;padding:28px 16px 84px}
+.who{display:block;font-size:24px;font-weight:800;margin-top:4px}
+.who:empty{display:none}
 .top div{max-width:880px;margin:0 auto}
 .top h1{font-size:34px;font-weight:800}
 .top p{margin:6px 0 0;opacity:.92;font-size:16px}
@@ -30,14 +32,15 @@ button{font:inherit;color:inherit}
 .hero h2{font-size:22px}
 .hero p{margin:4px 0 0;color:var(--mut)}
 .bars{display:grid;gap:6px;margin-top:12px}
-.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.bar{display:grid;grid-template-columns:4.6em minmax(0,1fr) 3em;white-space:nowrap;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
 .bar i{height:10px;border-radius:9px;background:var(--acbg);overflow:hidden}
 .bar b{display:block;height:100%;border-radius:9px;transition:width .3s}
 @media(max-width:520px){.hero{grid-template-columns:1fr;justify-items:center;text-align:center}.bars{width:100%}}
 </style>
 <header class="top"><div>
 <h1>دليل تنفيذ أهدافي 2027</h1>
-<p><span id="who"></span>أهدافي بصيغة ميثاق الأداء · أشّري على كل خطوة تنجزينها</p>
+<span class="who" id="who"></span>
+<p>أهدافي بصيغة ميثاق الأداء · أشّري على كل خطوة تنجزينها</p>
 </div></header>
 <main>
 <section class="hero">
@@ -175,7 +178,7 @@ function goalEdit(x,g){const [bg,fg]=col(g);
   </div></div><div class="steps">${x.s.map((s,i)=>`<div class="srow" data-i="${i}"><input data-sf="t" value="${esc(s.t)}" aria-label="الخطوة"><select data-sf="m" aria-label="الشهر">${opt(M,s.m)}</select><button type="button" class="x" data-act="dels" aria-label="حذف الخطوة">×</button></div>`).join('')}</div>
   <div class="row2" style="justify-content:flex-start;margin-top:10px"><button type="button" class="ghost" data-act="adds">+ إضافة خطوة</button>${x.gen?'':`<button type="button" class="ghost" data-act="delg">حذف الهدف</button>`}</div></article>`}
 function render(){
-  document.getElementById('who').textContent=who?who+' · ':'';
+  document.getElementById('who').textContent=who;
   let tot=0,wsum=0;G.forEach((x,g)=>{if(!x.gen){tot+=gp(g)*(+x.w||0);wsum+=+x.w||0}});const p=Math.round(wsum?tot*100/Math.max(wsum,100):0);
   document.getElementById('ring').style.setProperty('--p',p);document.getElementById('pct').textContent=p+'%';
   const n=G.reduce((a,x)=>a+x.s.filter(s=>done[s.id]).length,0),all=G.reduce((a,x)=>a+x.s.length,0);
@@ -234,7 +237,7 @@ document.getElementById('goals').addEventListener('change',e=>{
 });
 document.getElementById('edit').onclick=()=>{edit=!edit;render()};
 document.getElementById('whoIn').value=who;
-document.getElementById('whoIn').addEventListener('input',e=>{who=e.target.value.trim();save();document.getElementById('who').textContent=who?who+' · ':''});
+document.getElementById('whoIn').addEventListener('input',e=>{who=e.target.value.trim();save();document.getElementById('who').textContent=who});
 const ask=document.getElementById('ask');
 document.getElementById('reset').onclick=()=>{ask.hidden=false};
 document.getElementById('no').onclick=()=>{ask.hidden=true};
