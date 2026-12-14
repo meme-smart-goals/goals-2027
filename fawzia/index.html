@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f9f8,#0f1b1a);--card:light-dark(#fff,#162624);--ink:light-dark(#1e2b2a,#e6f1ef);--mut:light-dark(#566866,#a5b8b5);--line:light-dark(#d5e6e3,#2a3f3c);--ac:light-dark(#1f6f6b,#5cc2b9);--acbg:light-dark(#dcefec,#1d3a37)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f7fbfa;--card:#fff;--ink:#1e2b2a;--mut:#566866;--line:#d5e6e3;--ac:#1f6f6b;--acbg:#e3f1ef}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Cairo',system-ui,sans-serif;overflow-x:clip}
 main{max-width:880px;margin:0 auto;padding:0 16px 48px}
@@ -20,12 +20,12 @@ button{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{background:#1f6f6b;color:#fff;padding:28px 16px 84px}
+.top{background:#dcefec;color:#16504d;padding:28px 16px 84px}
 .who{display:block;font-size:24px;font-weight:800;margin-top:4px}
 .who:empty{display:none}
 .top div{max-width:880px;margin:0 auto}
 .top h1{font-size:34px;font-weight:800}
-.top p{margin:6px 0 0;opacity:.92;font-size:16px}
+.top p{margin:6px 0 0;color:#3e5c59;font-size:16px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-top:-64px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
 .ring{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--acbg) 0)}
 .ring span{width:100px;height:100px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px;font-weight:800;color:var(--ac)}
@@ -116,7 +116,7 @@ button{font:inherit;color:inherit}
 .win{margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--acbg);border-radius:12px;padding:10px 12px}
 .win strong{color:var(--ac)}
 .win button,.dlg button{border:0;background:var(--ac);color:#fff;border-radius:10px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:700}
-.dlg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px;z-index:9}
+.dlg{position:fixed;inset:0;background:rgba(30,43,42,.35);display:grid;place-items:center;padding:16px;z-index:9}
 .dlg div{background:var(--card);border-radius:18px;padding:16px;max-width:460px;width:100%;display:grid;gap:10px;text-align:center}
 .dlg img{width:100%;border-radius:12px}
 .dlg .row2{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
